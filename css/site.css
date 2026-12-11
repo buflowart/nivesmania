@@ -274,3 +274,10 @@ html.il-suave .intro-lg.out .il-stage{transform:none}
 .cl-logo{width:auto;height:auto;max-width:70%;max-height:70px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.9}
 body:not(.scuro) .cl-logo{filter:grayscale(1) brightness(0)}
 @media (max-width:860px){.cl{grid-template-columns:1fr 1fr}.cl li:nth-child(2n){border-right:0}.cl li{min-height:130px}}
+/* logos de clientes en sus colores originales */
+.cl{grid-template-columns:repeat(3,1fr)}
+.cl li:nth-child(4n){border-right:1px solid var(--line)}
+.cl li:nth-child(3n){border-right:0}
+.cl-logo,body:not(.scuro) .cl-logo{filter:none;opacity:1;max-width:72%;max-height:64px}
+.cl li{gap:16px;min-height:190px}
+@media (max-width:860px){.cl{grid-template-columns:1fr}.cl li,.cl li:nth-child(2n),.cl li:nth-child(4n){border-right:0}.cl li{min-height:140px}}
