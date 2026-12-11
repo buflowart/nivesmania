@@ -12,7 +12,7 @@
     try{localStorage.setItem('nm-lang',l)}catch(e){}
   }
   let saved=null; try{saved=localStorage.getItem('nm-lang')}catch(e){}
-  setLang(saved||((navigator.language||'it').startsWith('it')?'it':'en'));
+  setLang(saved==='en'?'en':'it'); // italiano siempre por defecto; inglés solo si lo eligen
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
   // menú móvil
