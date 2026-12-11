@@ -265,3 +265,12 @@ html.il-suave .pz.entero{animation:ilEntero 1s .2s ease-out forwards}
 html.il-suave .il-tag{animation:ilTag 1s 1s ease-out both}
 html.il-suave .intro-lg.out{transform:none;opacity:0;transition:opacity .8s ease}
 html.il-suave .intro-lg.out .il-stage{transform:none}
+/* clienti: nombres ahora, logos después (cada li acepta un <img class="cl-logo">) */
+.cl{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
+.cl li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px;padding:28px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cl li:nth-child(4n){border-right:0}
+.cl-n{font:400 clamp(24px,2.4vw,32px)/1.1 var(--f-head);letter-spacing:-.01em;color:var(--ink)}
+.cl-c{font:500 11px var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.cl-logo{width:auto;height:auto;max-width:70%;max-height:70px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.9}
+body:not(.scuro) .cl-logo{filter:grayscale(1) brightness(0)}
+@media (max-width:860px){.cl{grid-template-columns:1fr 1fr}.cl li:nth-child(2n){border-right:0}.cl li{min-height:130px}}
