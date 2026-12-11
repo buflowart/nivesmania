@@ -1,5 +1,5 @@
 /* Nivesmania · Atelier */
-:root{--ink:#15130f;--paper:#f4f0e8;--paper2:#f8f5ef;--mute:#5f584e;--acc:#6e1f22;--gold:#d2ae78;--night:#0d0c0b;--ink2:#3c3730;--line:#15130f22;--line2:#15130f38;--navbg:#f4f0e8ee;--f-head:Jost,system-ui,sans-serif;--f-body:Jost,system-ui,sans-serif;--hw:400;--pad:clamp(20px,4vw,48px);--nav:76px}
+:root{--ink:#f2f0eb;--paper:#000000;--paper2:#111111;--mute:#a8a39a;--acc:#d2ae78;--gold:#d2ae78;--night:#141414;--ink2:#d9d5cd;--line:rgba(242,240,235,.14);--line2:rgba(242,240,235,.24);--navbg:rgba(0,0,0,.9);--f-head:Jost,system-ui,sans-serif;--f-body:Jost,system-ui,sans-serif;--hw:400;--pad:clamp(20px,4vw,48px);--nav:76px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
 body{background:var(--paper);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -225,3 +225,37 @@ body.scuro .btn{background:var(--acc);color:#111}
 body.scuro .hero figcaption{color:#fff}
 body.scuro .lab-blk .seal{background:#000}
 body.scuro .brand img,body.scuro footer .big{filter:invert(1) brightness(.95)}
+/* ---------- animación del logo (entrada) ---------- */
+html.il-on{overflow:hidden}
+.intro-lg{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.intro-lg.out{transform:translateY(-100%)}
+.intro-lg.out .il-stage{transform:translateY(30vh) scale(.9);opacity:0;transition:transform 1s cubic-bezier(.76,0,.24,1),opacity .6s .2s}
+.il-stage{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,4vh,40px)}
+.il-logo{position:relative;width:min(58vmin,400px);aspect-ratio:1368/1274}
+.pz{position:absolute;display:block;background:var(--ink);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.pz.mano{background:var(--paper);transform-origin:70% 100%}
+.pz.rombo{animation:ilRombo 1.15s .15s cubic-bezier(.2,.9,.25,1.12) both}
+.pz.mano{animation:ilMano .9s .85s cubic-bezier(.2,.8,.2,1) both,ilSaluda 1.2s 1.75s ease-in-out both}
+.pz.letra{animation:ilLetra .6s var(--d) cubic-bezier(.2,.8,.25,1.25) both}
+.il-tag{font:italic 300 clamp(16px,2.2vw,22px) var(--f-body);color:var(--mute);letter-spacing:.02em;animation:ilTag .9s 2.6s ease-out both}
+.il-skip{position:absolute;right:20px;bottom:18px;min-height:44px;padding:10px 14px;font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.il-skip:hover{color:var(--ink)}
+@keyframes ilRombo{0%{opacity:0;transform:scale(.12) rotate(-135deg)}45%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ilMano{0%{clip-path:inset(100% 0 0 0);transform:translateY(22%)}100%{clip-path:inset(0);transform:none}}
+@keyframes ilSaluda{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+@keyframes ilLetra{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3) rotate(-50deg)}100%{opacity:1;transform:none}}
+@keyframes ilTag{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+body.scuro .pz.mano{background:var(--paper)}
+.pz.entero{opacity:0;animation:ilEntero .35s 3s ease-out forwards}
+@keyframes ilEntero{to{opacity:1}}
+.il-logo .pz:not(.entero){animation-fill-mode:both}
+.il-logo.fin .pz:not(.entero){visibility:hidden}
+
+/* texto narrado (pedido de Nives: menos listas) */
+.prosa{max-width:64ch}
+.prosa p{font:300 clamp(19px,1.9vw,24px)/1.6 var(--f-body);color:var(--ink2)}
+.prosa p+p{margin-top:18px}
+.feat .prosa p{font-size:clamp(18px,1.6vw,21px)}
+.how-p{margin-top:40px;border-top:1px solid var(--line2);padding-top:26px}
+.storia{border-top:1px solid var(--line)}
+.storia .prosa{margin-left:auto;margin-right:auto}
