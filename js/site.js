@@ -9,11 +9,10 @@
       if(!img.dataset.it) img.dataset.it=img.alt;
       img.alt=l==='en'?img.dataset.en:img.dataset.it;
     });
-    try{localStorage.setItem('nm-lang',l)}catch(e){}
   }
-  let saved=null; try{saved=localStorage.getItem('nm-lang')}catch(e){}
+  let saved=null; try{saved=localStorage.getItem('nm-lingua');localStorage.removeItem('nm-lang')}catch(e){}
   setLang(saved==='en'?'en':'it'); // italiano siempre por defecto; inglés solo si lo eligen
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);try{localStorage.setItem('nm-lingua',b.dataset.l)}catch(e){}}));
 
   // menú móvil
   const nav=document.getElementById('nav'),burger=document.getElementById('burger');
