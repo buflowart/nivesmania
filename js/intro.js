@@ -9,7 +9,8 @@
     setTimeout(function(){e.remove()},1100);
   }
   var lg=e.querySelector('.il-logo');setTimeout(function(){lg.classList.add('fin')},3400);
-  var t=setTimeout(fin,4600);
+  var suave=document.documentElement.classList.contains('il-suave');
+  var t=setTimeout(fin,suave?2800:4600);
   document.getElementById('ilskip').addEventListener('click',function(){clearTimeout(t);fin()});
   e.addEventListener('click',function(ev){if(ev.target.id!=='ilskip'){clearTimeout(t);fin()}});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key===' '||ev.key==='Enter'){clearTimeout(t);fin()}},{once:true});
